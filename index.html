@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Website Organisasi</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+      color:#333;
+    }
+
+    /* NAVBAR */
+    nav{
+      background:#0d47a1;
+      color:white;
+      padding:15px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    nav h1{
+      font-size:24px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:20px;
+    }
+
+    nav ul li a{
+      color:white;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:yellow;
+    }
+
+    /* HERO */
+    .hero{
+      height:90vh;
+      background:url('DSC_0667.webp') center/cover;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      position:relative;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.6);
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+      padding:20px;
+    }
+
+    .hero h2{
+      font-size:50px;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      font-size:20px;
+      margin-bottom:20px;
+    }
+
+    .btn{
+      background:#ff9800;
+      color:white;
+      padding:12px 25px;
+      border:none;
+      text-decoration:none;
+      border-radius:5px;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#e68900;
+    }
+
+    /* SECTION */
+    section{
+      padding:70px 40px;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:40px;
+      font-size:35px;
+      color:#0d47a1;
+    }
+
+    /* ABOUT */
+    .about{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:10px;
+    }
+
+    .about-text{
+      line-height:1.8;
+    }
+
+    /* STRUKTUR */
+    .team{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:white;
+      border-radius:10px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      transition:0.3s;
+      text-align:center;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    .card img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+    }
+
+    .card h3{
+      margin-top:15px;
+    }
+
+    .card p{
+      padding-bottom:20px;
+      color:gray;
+    }
+
+    /* GALERI */
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:15px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      border-radius:10px;
+      transition:0.3s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.03);
+    }
+
+    /* BERITA */
+    .news{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:20px;
+    }
+
+    .news-card{
+      background:white;
+      border-radius:10px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .news-card img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+    }
+
+    .news-content{
+      padding:20px;
+    }
+
+    .news-content h3{
+      margin-bottom:10px;
+    }
+
+    /* CONTACT */
+    .contact{
+      text-align:center;
+      background:#0d47a1;
+      color:white;
+    }
+
+    .contact p{
+      margin:10px 0;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#082c6c;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+
+      .hero h2{
+        font-size:35px;
+      }
+
+      .about{
+        grid-template-columns:1fr;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h1>REMAS DARUL MUTTAQIN</h1>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#team">Pengurus</a></li>
+      <li><a href="#gallery">Galeri</a></li>
+      <!-- <li><a href="#news">Berita</a></li> -->
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h2>Selamat Datang</h2>
+      <p>Channel Resmi Organisasi</p>
+      <a href="https://youtube.com/@remasdarulmuttaqin2428?si=RFBIdLzVe2ect30-" class="btn">Lihat Selengkapnya</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="title">Tentang Organisasi</h2>
+
+    <div class="about">
+      <img src="DSC_0292.webp">
+
+      <div class="about-text">
+        <p>
+          Organisasi ini dibuat untuk mengembangkan kreativitas,
+          solidaritas, dan kerja sama antar anggota.
+        </p>
+
+        <br>
+
+        <p>
+          Kami aktif mengadakan kegiatan sosial, seminar,
+          pelatihan, dan berbagai acara komunitas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <h2 class="title">Struktur Organisasi</h2>
+
+    <div class="team">
+
+      <div class="card">
+        <img src="ketua.webp">
+        <h3>Abu Hasan</h3>
+        <p>Ketua</p>
+      </div>
+
+      <div class="card">
+        <img src="mashuri.webp">
+        <h3>Mas Huri</h3>
+        <p>Wakil Ketua</p>
+      </div>
+
+      <div class="card">
+        <img src="https://images.icon-icons.com/3708/PNG/512/man_person_people_avatar_icon_230017.png">
+        <h3>Budi</h3>
+        <p>Sekretaris</p>
+      </div>
+
+      <div class="card">
+        <img src="kholifah1.webp">
+        <h3>Kholifah</h3>
+        <p>Bendahara</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GALERI -->
+  <section id="gallery">
+    <h2 class="title">Galeri Kegiatan</h2>
+
+    <div class="gallery">
+
+      <img src="pawai.webp">
+
+      <img src="warga.webp">
+
+      <img src="DSC_0565.webp">
+
+      <img src="DSC_0440.webp">
+
+      <img src="DSC_0462.webp">
+
+      <img src="perangkat.webp">
+
+      <img src="tartil.webp">
+
+    </div>
+  </section>
+
+  <!-- BERITA -->
+   <!--
+  <section id="news">
+    <h2 class="title">Berita Terbaru</h2>
+
+    <div class="news">
+
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="news-content">
+          <h3>Seminar Teknologi</h3>
+          <p>
+            Organisasi mengadakan seminar teknologi
+            untuk meningkatkan wawasan anggota.
+          </p>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="news-content">
+          <h3>Bakti Sosial</h3>
+          <p>
+            Kegiatan sosial bersama masyarakat berjalan sukses.
+          </p>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="news-content">
+          <h3>Pelatihan Anggota</h3>
+          <p>
+            Pelatihan rutin untuk meningkatkan skill anggota.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+-->
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2 class="title" style="color:white;">Kontak</h2>
+
+    <p>Email : remasdarulmuttaqin@gmail.com</p>
+    <p>Instagram : @remasdarulmuttaqin</p>
+    <p>Tiktok : remasdarulmuttaqin1</p>
+    <!-- <p>WhatsApp: 0812-3456-7890</p> -->
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Website Organisasi | Dibuat dengan HTML & CSS</p>
+  </footer>
+
+</body>
+</html>
